@@ -79,6 +79,467 @@
   #THOUVEREZ { transition: none; }
 }
 
+/* Variables animables (pour que le navigateur puisse les faire tourner) */
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+@property --hue {
+    syntax: "<number>";
+    initial-value: 0;
+    inherits: true;
+}
+@property --glow {
+    syntax: "<length>";
+    initial-value: 12px;
+    inherits: false;
+}
+
+#OUCHIKH {
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+    border: 6px solid transparent;
+    border-radius: 28px;
+
+    /* Fond cosmique qui se déplace + bordure néon qui tourne */
+    background:
+        linear-gradient(135deg, #07001a, #1b0646, #002a47, #3a0a4f, #07001a) padding-box,
+        conic-gradient(
+            from var(--angle),
+            hsl(var(--hue) 100% 55%),
+            hsl(calc(var(--hue) + 70) 100% 55%),
+            hsl(calc(var(--hue) + 140) 100% 55%),
+            hsl(calc(var(--hue) + 210) 100% 55%),
+            hsl(calc(var(--hue) + 280) 100% 55%),
+            hsl(var(--hue) 100% 55%)
+        ) border-box;
+    background-size: 400% 400%, auto;
+
+    /* Lueur qui change de couleur et qui bat comme un cœur */
+    box-shadow:
+        0 0 var(--glow) hsl(var(--hue) 100% 55%),
+        0 0 calc(var(--glow) * 2.5) hsl(var(--hue) 100% 55% / 0.5),
+        inset 0 0 25px hsl(var(--hue) 100% 55% / 0.3);
+
+    /* Le nom brille aussi */
+    text-shadow: 0 0 10px hsl(var(--hue) 100% 60%);
+
+    animation:
+        ok-spin 2.5s linear infinite,
+        ok-hue 6s linear infinite,
+        ok-glow 1.8s ease-in-out infinite,
+        ok-float 5s ease-in-out infinite,
+        ok-wobble 3s ease-in-out infinite alternate,
+        ok-heart 2.4s ease-in-out infinite,
+        ok-bg 8s ease-in-out infinite alternate;
+
+    transition: transform 0.3s ease;
+}
+
+/* Au survol : tout s'emballe */
+#OUCHIKH:hover {
+    transform: scale(1.12);
+    animation:
+        ok-spin 0.8s linear infinite,
+        ok-hue 2s linear infinite,
+        ok-glow 0.6s ease-in-out infinite,
+        ok-float 1.5s ease-in-out infinite,
+        ok-wobble 0.8s ease-in-out infinite alternate,
+        ok-heart 1s ease-in-out infinite,
+        ok-bg 3s ease-in-out infinite alternate;
+}
+
+/* Étoiles qui défilent + lignes d'écran qui descendent */
+#OUCHIKH::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(3px 3px at 90px 70px, #ffffff, transparent),
+        radial-gradient(2px 2px at 60px 110px, #ffffcc, transparent),
+        linear-gradient(rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 5px);
+    background-size: 120px 120px, 150px 150px, 100px 100px, 100% 5px;
+    animation:
+        ok-stars 5s linear infinite,
+        ok-twinkle 1s ease-in-out infinite alternate;
+}
+
+/* Reflet lumineux qui balaie la fiche */
+#OUCHIKH::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 45%;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(
+        100deg,
+        transparent,
+        rgba(255, 255, 255, 0.6),
+        transparent
+    );
+    transform: skewX(-20deg);
+    animation: ok-shine 2.8s ease-in-out infinite;
+}
+
+/* ---------- Les animations ---------- */
+
+/* La bordure fait le tour */
+@keyframes ok-spin {
+    to { --angle: 360deg; }
+}
+
+/* Toutes les couleurs défilent (arc-en-ciel) */
+@keyframes ok-hue {
+    to { --hue: 360; }
+}
+
+/* La lueur grossit et rétrécit */
+@keyframes ok-glow {
+    0%, 100% { --glow: 12px; }
+    50%      { --glow: 40px; }
+}
+
+/* Le cadre flotte, puis tremble d'un coup */
+@keyframes ok-float {
+    0%, 100% { translate: 0 0; }
+    40%      { translate: 0 -14px; }
+    80%      { translate: 0 0; }
+    82%      { translate: -6px 2px; }
+    84%      { translate: 7px -3px; }
+    86%      { translate: -5px -2px; }
+    88%      { translate: 6px 3px; }
+    90%      { translate: 0 0; }
+}
+
+/* Il se balance de gauche à droite */
+@keyframes ok-wobble {
+    from { rotate: -2.5deg; }
+    to   { rotate: 2.5deg; }
+}
+
+/* Battement de cœur */
+@keyframes ok-heart {
+    0%   { scale: 1; }
+    8%   { scale: 1.06; }
+    16%  { scale: 1; }
+    24%  { scale: 1.06; }
+    32%, 100% { scale: 1; }
+}
+
+/* Le fond se déplace */
+@keyframes ok-bg {
+    from { background-position: 0% 50%, 0 0; }
+    to   { background-position: 100% 50%, 0 0; }
+}
+
+/* Étoiles et lignes qui défilent sans fin */
+@keyframes ok-stars {
+    from { background-position: 0 0, 0 0, 0 0, 0 0; }
+    to   { background-position: 120px 120px, -150px 150px, 100px -100px, 0 5px; }
+}
+
+@keyframes ok-twinkle {
+    from { opacity: 0.25; }
+    to   { opacity: 1; }
+}
+
+/* Le reflet traverse la fiche */
+@keyframes ok-shine {
+    0%, 45% { left: -80%; }
+    100%    { left: 140%; }
+}
+
+/* Pour les personnes sensibles aux animations */
+@media (prefers-reduced-motion: reduce) {
+    #OUCHIKH,
+    #OUCHIKH:hover,
+    #OUCHIKH::before,
+    #OUCHIKH::after {
+        animation: none;
+        transition: none;
+    }
+}
+/* ===== CHALIN Selina ===== */
+
+/* Cadre : bande noire à points blancs, fond gris, bord estompé */
+#CHALIN {
+  border: 6px solid transparent;
+  color: black;
+  box-shadow: inset 0 0 20px 5px black;
+  background:
+    linear-gradient(#9a9a9a, #9a9a9a) padding-box,
+    radial-gradient(circle, white 2.5px, transparent 3px) 0 0    / 12px 6px repeat-x border-box,
+    radial-gradient(circle, white 2.5px, transparent 3px) 0 100% / 12px 6px repeat-x border-box,
+    radial-gradient(circle, white 2.5px, transparent 3px) 0 0    / 6px 12px repeat-y border-box,
+    radial-gradient(circle, white 2.5px, transparent 3px) 100% 0 / 6px 12px repeat-y border-box,
+    black;
+}
+
+/* Les points tournent au survol */
+#CHALIN:hover {
+  animation: points-chalin 0.6s linear infinite;
+}
+
+/* Photo cachée pendant 10 s, puis fondu */
+#CHALIN img {
+  display: block;
+  animation: apparition-chalin 1s 10s both;
+}
+
+/* Carré noir pendant le chargement */
+#CHALIN a {
+  display: inline-block;
+  position: relative;
+  background-color: black;
+  animation: fond-chalin 0.3s 10s forwards;
+}
+
+/* Spinner à petits points */
+#CHALIN a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  z-index: 1;
+  box-shadow:
+    0 -18px 0 white,
+    13px -13px 0 rgba(255, 255, 255, 0.875),
+    18px 0 0 rgba(255, 255, 255, 0.75),
+    13px 13px 0 rgba(255, 255, 255, 0.625),
+    0 18px 0 rgba(255, 255, 255, 0.5),
+    -13px 13px 0 rgba(255, 255, 255, 0.375),
+    -18px 0 0 rgba(255, 255, 255, 0.25),
+    -13px -13px 0 rgba(255, 255, 255, 0.125);
+  animation:
+    tourne-chalin 1s steps(8) infinite,
+    disparait-chalin 0.3s 10s forwards;
+}
+
+@keyframes points-chalin {
+  from { background-position: 0 0, 0 0,    12px 100%, 0 12px, 100% 0; }
+  to   { background-position: 0 0, 12px 0, 0 100%,    0 0,    100% 12px; }
+}
+@keyframes apparition-chalin { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tourne-chalin     { to { transform: rotate(360deg); } }
+@keyframes disparait-chalin  { to { opacity: 0; } }
+@keyframes fond-chalin       { to { background-color: transparent; } }
+@property --galaxy-spin {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Au repos : strictement identique aux autres cartes */
+li:has(img[src*="LOPS/photo-Tony.jpg"]) {
+  position: relative;
+}
+
+/* Mode mème / edit TikTok enfermé dans la carte de Tony au survol */
+li:has(img[src*="LOPS/photo-Tony.jpg"]):hover {
+  overflow: hidden;
+  border-radius: 14px;
+  color: #ffffff;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-shadow:
+    -2px 0 0 #ff0055,
+    2px 0 0 #00f2ff,
+    0 0 12px #facc15;
+  background-color: #050014;
+  background-image:
+    /* Pluie d'étoiles et flashs blancs */
+    radial-gradient(4px 4px at 14% 18%, #ffffff 70%, transparent 100%),
+    radial-gradient(3.5px 3.5px at 38% 42%, #fef08a 70%, transparent 100%),
+    radial-gradient(4.5px 4.5px at 66% 20%, #00f2ff 70%, transparent 100%),
+    radial-gradient(3.5px 3.5px at 84% 55%, #ff00aa 70%, transparent 100%),
+    /* Étoiles filantes verticales */
+    linear-gradient(180deg, transparent 0%, #ffffff 85%, #00f2ff 100%),
+    linear-gradient(180deg, transparent 0%, #fef08a 85%, #f97316 100%),
+    /* Spirale galaxie + rayons anime / speedlines */
+    repeating-conic-gradient(
+      from var(--galaxy-spin),
+      rgba(255, 255, 255, 0.22) 0deg 4deg,
+      transparent 4deg 15deg
+    ),
+    conic-gradient(
+      from var(--galaxy-spin),
+      rgba(124, 58, 237, 0.85),
+      rgba(0, 242, 255, 0.7),
+      rgba(255, 0, 128, 0.8),
+      rgba(15, 23, 42, 0.9),
+      rgba(168, 85, 247, 0.85)
+    ),
+    /* Flammes qui montent du bas */
+    radial-gradient(ellipse 95% 58% at 50% 105%, #fef08a 0%, #f97316 35%, #dc2626 65%, transparent 85%);
+  background-size:
+    100% 140px,
+    100% 140px,
+    100% 140px,
+    100% 140px,
+    3px 48px,
+    3px 56px,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-repeat:
+    repeat-y,
+    repeat-y,
+    repeat-y,
+    repeat-y,
+    repeat-y,
+    repeat-y,
+    no-repeat,
+    no-repeat,
+    no-repeat;
+  box-shadow:
+    inset 0 0 0 4px #fde047,
+    inset 0 0 28px rgba(255, 0, 128, 0.8),
+    inset 0 -34px 44px rgba(234, 88, 12, 0.9);
+  animation:
+    meme-galaxy-stars 0.55s linear infinite,
+    meme-rgb-border 0.4s linear infinite;
+}
+
+/* Bandeau mème en haut : AURA + 9999999999 + sous-titre Impact */
+li:has(img[src*="LOPS/photo-Tony.jpg"]):hover::before {
+  content: "AURA + 9999999999\A💀 GOAT • MAX LEVEL 💀";
+  white-space: pre-wrap;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  text-align: center;
+  line-height: 1.15;
+  padding: 4px 6px;
+  border-radius: 10px;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(0.62rem, 1.05vw, 0.9rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  background: linear-gradient(90deg, #ff0055, #f97316, #facc15, #00f2ff, #a855f7, #ff0055);
+  background-size: 260% 100%;
+  border: 2px solid #ffffff;
+  text-shadow:
+    -1.5px -1.5px 0 #000000,
+    1.5px -1.5px 0 #000000,
+    -1.5px 1.5px 0 #000000,
+    1.5px 1.5px 0 #000000;
+  animation:
+    meme-rainbow 0.7s linear infinite,
+    meme-text-pop 0.28s ease-in-out infinite alternate;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Barre d'emojis mème + flammes + étoiles en bas */
+li:has(img[src*="LOPS/photo-Tony.jpg"]):hover::after {
+  content: "🔥🗿💯😎🌠⚡🔥";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  filter:
+    drop-shadow(0 -4px 8px #fef08a)
+    drop-shadow(-2px 0 6px #00f2ff)
+    drop-shadow(2px 0 6px #ff0055);
+  animation: meme-bottom-bounce 0.25s ease-in-out infinite alternate;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Photo en mode edit mème : tremblement nerveux + contraste boosté + glitch couleur */
+li:has(img[src*="LOPS/photo-Tony.jpg"]):hover img {
+  border-radius: 12px;
+  animation:
+    meme-shake-zoom 0.36s steps(2, end) infinite,
+    meme-deepfry-flash 0.55s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes meme-galaxy-stars {
+  from {
+    --galaxy-spin: 0deg;
+    background-position: 0 0, 0 0, 0 0, 0 0, 20% 0, 76% -35px, center, center, bottom;
+  }
+  to {
+    --galaxy-spin: 360deg;
+    background-position: 0 140px, 0 140px, 0 140px, 0 140px, 20% 190px, 76% 155px, center, center, bottom;
+  }
+}
+
+@keyframes meme-rgb-border {
+  0% {
+    box-shadow: inset 0 0 0 4px #ff0055, inset 0 -34px 44px rgba(234, 88, 12, 0.9);
+  }
+  33% {
+    box-shadow: inset 0 0 0 4px #00f2ff, inset 0 -34px 44px rgba(250, 204, 21, 0.9);
+  }
+  66% {
+    box-shadow: inset 0 0 0 4px #facc15, inset 0 -34px 44px rgba(168, 85, 247, 0.9);
+  }
+  100% {
+    box-shadow: inset 0 0 0 4px #ff0055, inset 0 -34px 44px rgba(234, 88, 12, 0.9);
+  }
+}
+
+@keyframes meme-shake-zoom {
+  0% {
+    transform: translate(-3px, 2px) rotate(-4deg) scale(0.91);
+  }
+  25% {
+    transform: translate(3px, -2px) rotate(4deg) scale(0.95);
+  }
+  50% {
+    transform: translate(-2px, -3px) rotate(-3deg) scale(0.93);
+  }
+  75% {
+    transform: translate(3px, 2px) rotate(3deg) scale(0.96);
+  }
+  100% {
+    transform: translate(-3px, 2px) rotate(-4deg) scale(0.91);
+  }
+}
+
+@keyframes meme-deepfry-flash {
+  from {
+    filter: contrast(1.25) saturate(1.5) drop-shadow(-3px 0 0 #00f2ff) drop-shadow(3px 0 0 #ff0055);
+  }
+  to {
+    filter: contrast(1.65) saturate(2.2) brightness(1.12) drop-shadow(3px 0 0 #00f2ff) drop-shadow(-3px 0 0 #ff0055);
+  }
+}
+
+@keyframes meme-rainbow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 260% 50%;
+  }
+}
+
+@keyframes meme-text-pop {
+  from {
+    transform: scale(0.96) rotate(-1deg);
+  }
+}
+
 /* =========================================================
    STYLE PERSONNALISÉ — CADRE SEDIK ILYES (MODE GOOFY INFERNO)
    ========================================================= */
@@ -330,6 +791,102 @@
     transform: rotate(-3deg) scale(1.08);
 }
   
+
+
+/* ===== Cadre de GULEL Ahmet : mode roi ===== */
+#GULEL {
+    position: relative;
+    border: 8px solid gold;
+    border-radius: 20px;
+    /* velours rouge royal */
+    background: radial-gradient(circle at top, #c1121f, #4a0410);
+    animation: gulel-brille 2.5s ease-in-out infinite;
+}
+
+/* La couronne, posee de travers sur le cadre (emoji couronne) */
+#GULEL::before {
+    content: "\1F451";
+    position: absolute;
+    z-index: 2;
+    top: -50px;
+    left: 50%;
+    margin-left: -40px;
+    width: 80px;
+    text-align: center;
+    font-size: 64px;
+    line-height: 1;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+    animation: gulel-couronne 2.5s ease-in-out infinite;
+}
+
+/* Les rayons dores qui tournent derriere la couronne */
+#GULEL::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -78px;
+    left: 50%;
+    margin-left: -65px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(gold 0 15deg, transparent 15deg 30deg);
+    -webkit-mask-image: radial-gradient(circle, black 25%, transparent 70%);
+    mask-image: radial-gradient(circle, black 25%, transparent 70%);
+    pointer-events: none;
+    animation: gulel-tourne 12s linear infinite;
+}
+
+/* La photo en portrait royal */
+#GULEL img {
+    border: 4px solid gold;
+    border-radius: 110px 110px 12px 12px;
+    transition: transform 0.5s;
+}
+
+#GULEL p {
+    margin-top: 12px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: gold;
+}
+
+/* Souris dessus : la couronne saute en l'air et fait un salto */
+#GULEL:hover::before {
+    animation: gulel-salto 1s ease-in-out infinite;
+}
+
+#GULEL:hover::after {
+    animation-duration: 3s;
+}
+
+#GULEL:hover img {
+    transform: scale(1.05);
+}
+
+@keyframes gulel-brille {
+    0%, 100% { box-shadow: 0 0 8px gold; }
+    50%      { box-shadow: 0 0 30px gold; }
+}
+
+@keyframes gulel-couronne {
+    0%, 100% { transform: rotate(-10deg); }
+    50%      { transform: rotate(10deg) translateY(-5px); }
+}
+
+@keyframes gulel-salto {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-45px) rotate(180deg); }
+    99%      { transform: translateY(0) rotate(360deg); }
+}
+
+@keyframes gulel-tourne {
+    to { transform: rotate(360deg); }
+}
+
 #DAOUD {
     background: linear-gradient(135deg, #05051f, #461780, #003344);
     border: 4px solid #00ff88;
