@@ -78,6 +78,258 @@
   #THOUVEREZ::before { animation: none; }
   #THOUVEREZ { transition: none; }
 }
+
+/* =========================================================
+   STYLE PERSONNALISÉ — CADRE SEDIK ILYES (MODE GOOFY INFERNO)
+   ========================================================= */
+
+/* 1. Physique cartoon : écrasement & rebond (effet Boing / Jelly) */
+@keyframes sedik-boing {
+    0%   { transform: scale(1, 1) translateY(0) rotate(0deg); }
+    15%  { transform: scale(1.18, 0.82) translateY(6px) rotate(-4deg); }
+    30%  { transform: scale(0.85, 1.18) translateY(-18px) rotate(5deg); }
+    45%  { transform: scale(1.12, 0.88) translateY(-8px) rotate(-3deg); }
+    60%  { transform: scale(0.95, 1.06) translateY(-14px) rotate(2deg); }
+    75%  { transform: scale(1.04, 0.96) translateY(-10px) rotate(-1deg); }
+    100% { transform: scale(1.05, 1.05) translateY(-12px) rotate(0deg); }
+}
+
+/* 2. Tremblement nerveux + arc-en-ciel RGB continu */
+@keyframes sedik-goofy-panic {
+    0%   { filter: hue-rotate(0deg); transform: translate(-2px, -12px) rotate(-2deg) scale(1.05); }
+    25%  { filter: hue-rotate(90deg); transform: translate(3px, -15px) rotate(2.5deg) scale(1.07); }
+    50%  { filter: hue-rotate(180deg); transform: translate(-3px, -10px) rotate(-1.5deg) scale(1.04); }
+    75%  { filter: hue-rotate(270deg); transform: translate(2px, -14px) rotate(2deg) scale(1.06); }
+    100% { filter: hue-rotate(360deg); transform: translate(-2px, -12px) rotate(-2deg) scale(1.05); }
+}
+
+/* 3. Flammes qui dansent sur les 4 côtés */
+@keyframes sedik-flames-dance {
+    0% {
+        transform: scale(0.96) rotate(-2deg);
+        background-position: 0% 0%, 100% 10%, 15% 100%, 85% 95%, 0% 50%, 100% 50%;
+    }
+    50% {
+        transform: scale(1.08) rotate(2deg);
+        background-position: 12% -10%, 88% 0%, 25% 110%, 75% 104%, -8% 38%, 108% 62%;
+    }
+    100% {
+        transform: scale(1) rotate(-1deg);
+        background-position: -8% -4%, 95% -6%, 10% 104%, 90% 98%, -4% 60%, 104% 40%;
+    }
+}
+
+/* 4. Éruption d'emojis goofy qui rebondissent autour */
+@keyframes sedik-emoji-chaos {
+    0%   { transform: translateY(10px) scale(0.7) rotate(-15deg); }
+    50%  { transform: translateY(-18px) scale(1.25) rotate(15deg); }
+    100% { transform: translateY(5px) scale(0.85) rotate(-10deg); }
+}
+
+/* 5. Rotation toupie pour la couronne */
+@keyframes sedik-spin-crown {
+    0%   { transform: rotate(-15deg) scale(1); }
+    50%  { transform: rotate(20deg) scale(1.35); }
+    100% { transform: rotate(-15deg) scale(1); }
+}
+
+/* --- CARTE PRINCIPALE --- */
+#SEDIK {
+    position: relative;
+    z-index: 1;
+    border-radius: 20px;
+    border: 4px solid transparent;
+    background:
+        linear-gradient(145deg, #0f172a 0%, #1c1917 60%, #090d16 100%) padding-box,
+        linear-gradient(135deg, #f59e0b, #ea580c, #dc2626, #f59e0b) border-box;
+    color: #f8fafc;
+    box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.4);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#SEDIK:hover {
+    z-index: 50;
+    /* Curseur transformé en flamme au survol */
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='48' style='font-size:28px;'><text y='28'>🔥</text></svg>") 16 16, pointer;
+    background:
+        linear-gradient(145deg, #1f0702 0%, #3b0d06 50%, #120302 100%) padding-box,
+        linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #ff00ff, #ff0000) border-box;
+    box-shadow:
+        0 0 25px #fff3b0,
+        0 -15px 40px #ff9e00,
+        15px 0 40px #ff5400,
+        -15px 0 40px #ff5400,
+        0 15px 40px #dc2f02,
+        0 0 80px rgba(255, 84, 0, 0.95);
+    /* Enchaîne le rebond cartoon puis le tremblement RGB infini */
+    animation:
+        sedik-boing 0.65s ease-out forwards,
+        sedik-goofy-panic 0.35s 0.65s infinite linear;
+}
+
+/* --- FLAMMES SUR LES 4 CÔTÉS --- */
+#SEDIK::before {
+    content: "";
+    position: absolute;
+    inset: -38px;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: 40px;
+    filter: blur(5px) contrast(1.45);
+    background-repeat: no-repeat;
+    background-image:
+        radial-gradient(ellipse 24px 52px at 20% 12%, #fff3b0 0%, #ff9e00 35%, #e85d04 65%, transparent 100%),
+        radial-gradient(ellipse 28px 60px at 50% 8%, #ffffff 0%, #ffaa00 30%, #dc2f02 65%, transparent 100%),
+        radial-gradient(ellipse 24px 52px at 80% 12%, #fff3b0 0%, #ff9e00 35%, #e85d04 65%, transparent 100%),
+        radial-gradient(ellipse 26px 48px at 30% 90%, #ffd166 0%, #ff6d00 40%, #9d0208 75%, transparent 100%),
+        radial-gradient(ellipse 26px 48px at 70% 90%, #ffd166 0%, #ff6d00 40%, #9d0208 75%, transparent 100%),
+        radial-gradient(ellipse 50px 26px at 8% 35%, #ffbe0b 0%, #fb5607 45%, #d00000 75%, transparent 100%),
+        radial-gradient(ellipse 52px 28px at 8% 68%, #ffbe0b 0%, #ff5400 45%, #9d0208 75%, transparent 100%),
+        radial-gradient(ellipse 50px 26px at 92% 35%, #ffbe0b 0%, #fb5607 45%, #d00000 75%, transparent 100%),
+        radial-gradient(ellipse 52px 28px at 92% 68%, #ffbe0b 0%, #ff5400 45%, #9d0208 75%, transparent 100%);
+    transition: opacity 0.2s ease;
+}
+
+#SEDIK:hover::before {
+    opacity: 1;
+    animation: sedik-flames-dance 0.35s infinite alternate ease-in-out;
+}
+
+/* --- NUÉE D'EMOJIS GOOFY QUI EXPLOSENT AUTOUR --- */
+#SEDIK::after {
+    content: "💀   🔥   🚀   🤣   💥   ⚡";
+    position: absolute;
+    top: -32px;
+    left: -25px;
+    right: -25px;
+    text-align: center;
+    font-size: 1.5rem;
+    letter-spacing: 6px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 10;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+    transition: opacity 0.2s ease;
+}
+
+#SEDIK:hover::after {
+    opacity: 1;
+    animation: sedik-emoji-chaos 0.45s infinite alternate ease-in-out;
+}
+
+/* --- PHOTO : BARREL ROLL 360° + COURONNE + YEUX LASER --- */
+#SEDIK a {
+    position: relative;
+    display: block;
+    overflow: visible;
+    border-radius: 12px;
+    border: 3px solid rgba(245, 158, 11, 0.6);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* Couronne géante qui rebondit dans le coin en haut à gauche */
+#SEDIK a::before {
+    content: "👑";
+    position: absolute;
+    top: -22px;
+    left: -18px;
+    font-size: 2.3rem;
+    z-index: 15;
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
+    transition: opacity 0.2s ease;
+}
+
+#SEDIK:hover a::before {
+    opacity: 1;
+    animation: sedik-spin-crown 0.4s infinite ease-in-out;
+}
+
+/* Paire d'yeux choqués qui pop en bas à droite de la photo */
+#SEDIK a::after {
+    content: "👀";
+    position: absolute;
+    bottom: -14px;
+    right: -12px;
+    font-size: 2rem;
+    z-index: 15;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform: scale(0);
+}
+
+#SEDIK:hover a::after {
+    opacity: 1;
+    transform: scale(1.2) rotate(12deg);
+}
+
+#SEDIK img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 9px;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+}
+
+/* La photo fait un 360° complet façon barrel roll au survol */
+#SEDIK:hover img {
+    transform: rotate(360deg) scale(1.06);
+    filter: contrast(1.2) saturate(1.4);
+}
+
+/* --- NOM & BADGE MEME EN COMIC SANS --- */
+#SEDIK p {
+    margin-top: 14px;
+    text-align: center;
+    font-weight: 900;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ffffff, #fde68a, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#SEDIK:hover p {
+    font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+}
+
+#SEDIK:hover p::before {
+    content: "🚨 ";
+    -webkit-text-fill-color: initial;
+}
+
+#SEDIK p::after {
+    content: "BTS SIO • SISR";
+    display: block;
+    margin: 8px auto 0 auto;
+    width: fit-content;
+    padding: 4px 12px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    -webkit-text-fill-color: #fbbf24;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 999px;
+}
+
+#SEDIK:hover p::after {
+    content: "🔥 LE GOAT DU SISR 💀";
+    font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+    -webkit-text-fill-color: #ffffff;
+    background: linear-gradient(90deg, #ff0055, #ff7700, #ff0055);
+    border: 2px dashed #ffff00;
+    box-shadow: 0 0 15px rgba(255, 255, 0, 0.9);
+    transform: rotate(-3deg) scale(1.08);
+}
+  
 #DAOUD {
     border: 4px solid #16a34a;
 }

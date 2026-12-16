@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Ilyes Sedik</title>
+    <style>
+        /* Réinitialisation et police globale */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9ecef;
+            color: #333;
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Conteneur principal du CV (Format A4) */
+        .cv-container {
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            background-color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            min-height: 1122px;
+        }
+
+        /* --- COLONNE DE GAUCHE (Sidebar) --- */
+        .sidebar {
+            width: 35%;
+            background-color: #d8c2a6;
+            color: #2c251d;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .profile-pic {
+            width: 160px;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin: 0 auto 10px auto;
+            display: block;
+            background-color: #f3d5b5;
+        }
+
+        .sidebar-section h2 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #8c7a65;
+            padding-bottom: 5px;
+            margin-bottom: 12px;
+            color: #1f1a14;
+        }
+
+        .sidebar-item {
+            margin-bottom: 15px;
+        }
+
+        .sidebar-item h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .sidebar-item p {
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-item ul {
+            list-style-type: disc;
+            padding-left: 18px;
+            font-size: 0.85rem;
+        }
+
+        .sidebar-item li {
+            margin-bottom: 5px;
+        }
+
+        /* --- COLONNE DE DROITE (Contenu principal) --- */
+        .main-content {
+            width: 65%;
+            padding: 45px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* En-tête (Nom et Titre) */
+        .header {
+            border-bottom: 2px solid #d8c2a6;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #8c7a65;
+            margin-top: 5px;
+            letter-spacing: 1.5px;
+        }
+
+        .header .objective {
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #2c251d;
+        }
+
+        /* Sections principales */
+        .main-section h2 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #1a1a1a;
+            border-bottom: 2px solid #f0e6d8;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .job-item, .diploma-item {
+            margin-bottom: 18px;
+        }
+
+        .job-item h3, .diploma-item h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .job-meta {
+            font-size: 0.88rem;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 6px;
+        }
+
+        .main-section ul {
+            list-style-type: disc;
+            padding-left: 20px;
+            font-size: 0.92rem;
+            color: #444;
+        }
+
+        .main-section li {
+            margin-bottom: 5px;
+        }
+
+        .contact-list {
+            list-style: none !important;
+            padding-left: 0 !important;
+        }
+
+        .contact-list li {
+            margin-bottom: 8px;
+            font-size: 0.92rem;
+            color: #333;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            color: #1f1a14;
+            display: inline-block;
+            width: 95px;
+        }
+
+        /* --- ADAPTATION MOBILE & IMPRESSION --- */
+        @media (max-width: 768px) {
+            .cv-container {
+                flex-direction: column;
+            }
+            .sidebar, .main-content {
+                width: 100%;
+            }
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .cv-container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cv-container">
+    <!-- COLONNE DE GAUCHE -->
+    <aside class="sidebar">
+        <img src="photo-Ilyes.jpg" alt="Photo de profil Ilyes Sedik" class="profile-pic">
+
+        <section class="sidebar-section">
+            <h2>Formation</h2>
+            
+            <div class="sidebar-item">
+                <h3>Business School by CSND</h3>
+                <p><strong>2026 - 2028</strong></p>
+                <p>BTS SIO - Option SISR (1ère année)</p>
+            </div>
+
+            <div class="sidebar-item">
+                <h3>Lycée Aiguerande</h3>
+                <p><strong>2023 - 2026</strong></p>
+                <ul>
+                    <li>Numérique et Sciences Informatiques (NSI)</li>
+                    <li>Mathématiques</li>
+                    <li>Physique-Chimie</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="sidebar-section">
+            <h2>Compétences Informatiques</h2>
+            <div class="sidebar-item">
+                <ul>
+                    <li><strong>Virtualisation :</strong> VMware (création et configuration de machines virtuelles)</li>
+                    <li><strong>Programmation & Logique :</strong> Python (algorithmique, boucles, fonctions)</li>
+                    <li><strong>Systèmes :</strong> Notions sous Windows et Linux (installation, prise en main en VM)</li>
+                    <li><strong>Réseaux :</strong> Notions théoriques (adressage IP, modèle OSI)</li>
+                </ul>
+            </div>
+        </section>
+    </aside>
+
+    <!-- COLONNE DE DROITE -->
+    <main class="main-content">
+        <header class="header">
+            <h1>ILYES SEDIK</h1>
+            <div class="subtitle">ÉTUDIANT</div>
+            <div class="objective">
+                RECHERCHE DE STAGE : SYSTÈMES ET RÉSEAUX<br>
+                <span style="font-weight: normal; font-size: 0.9rem;">Du 24 mai au 2 juillet 2027</span>
+            </div>
+        </header>
+
+        <section class="main-section">
+            <h2>Contact & Informations</h2>
+            <ul class="contact-list">
+                <li><span class="contact-label">Téléphone :</span> 06 68 49 78 89</li>
+                <li><span class="contact-label">Email :</span> <a href="mailto:ilyessedik10@gmail.com" style="color: inherit; text-decoration: none;">ilyessedik10@gmail.com</a></li>
+                <li><span class="contact-label">Adresse :</span> Belleville-en-Beaujolais, 69220</li>
+                <li><span class="contact-label">Mobilité :</span> Permis B en cours</li>
+            </ul>
+        </section>
+
+        <section class="main-section">
+            <h2>Expérience Professionnelle</h2>
+            
+            <div class="job-item">
+                <h3>Animateur - BAFA</h3>
+                <div class="job-meta">Centre de loisirs | Juillet 2025 & Février 2026</div>
+                <ul>
+                    <li>Encadrement d'enfants</li>
+                    <li>Animation d'activités</li>
+                    <li>Travail en équipe</li>
+                </ul>
+            </div>
+
+            <div class="job-item">
+                <h3>Employé de mise en rayon (stage de 3ᵉ)</h3>
+                <div class="job-meta">Carrefour Market</div>
+                <ul>
+                    <li>Mise en rayon et organisation des produits</li>
+                    <li>Gestion des stocks et vérification des dates</li>
+                    <li>Relation client et travail en équipe</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="main-section">
+            <h2>Diplômes</h2>
+            
+            <div class="diploma-item">
+                <h3>Baccalauréat Général (Mention Assez Bien)</h3>
+                <div class="job-meta">Spécialités : Numérique et Sciences Informatiques (NSI) et Mathématiques</div>
+            </div>
+
+            <div class="diploma-item">
+                <h3>BAFA</h3>
+                <div class="job-meta">Brevet d'Aptitude aux Fonctions d'Animateur</div>
+            </div>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>
