@@ -1,0 +1,80 @@
+#THOUVEREZ {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #f6fbff 0%, #dcecf9 55%, #bcd8f0 100%);
+  box-shadow:
+    0 10px 25px rgba(30, 80, 140, 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#THOUVEREZ:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 16px 32px rgba(30, 80, 140, 0.35),
+    0 0 18px rgba(160, 210, 255, 0.6);
+}
+
+/* Photo : cadre blanc façon polaroïd givré */
+#THOUVEREZ img {
+  width: 100%;
+  border: 4px solid #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(30, 60, 110, 0.3);
+  transition: filter 0.3s ease;
+}
+
+#THOUVEREZ:hover img {
+  filter: brightness(1.05) saturate(1.1);
+}
+
+/* Nom */
+#THOUVEREZ p {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #1e3a5f;
+}
+
+/* Congère sur le haut du cadre */
+#THOUVEREZ::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: radial-gradient(circle at 12px 0, #fff 11px, transparent 12px) repeat-x;
+  background-size: 24px 14px;
+  pointer-events: none;
+}
+
+/* Flocons qui tombent */
+#THOUVEREZ::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 80px 120px, #fff, transparent),
+    radial-gradient(4px 4px at 140px 60px, #fff, transparent),
+    radial-gradient(2px 2px at 200px 190px, #fff, transparent),
+    radial-gradient(3px 3px at 50px 170px, #fff, transparent);
+  background-size: 220px 220px;
+  animation: neige 8s linear infinite;
+}
+
+@keyframes neige {
+  to { background-position: 0 220px; }
+}
+
+/* Accessibilité : pas d'animation si l'utilisateur la désactive */
+@media (prefers-reduced-motion: reduce) {
+  #THOUVEREZ::before { animation: none; }
+  #THOUVEREZ { transition: none; }
+}
