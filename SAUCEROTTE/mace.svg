@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- Manche (diagonal, en bas à gauche) -->
+  <g fill="#26262e">
+    <rect x="1" y="12" width="3" height="3"/>
+    <rect x="3" y="11" width="3" height="2"/>
+    <rect x="4" y="10" width="3" height="2"/>
+    <rect x="5" y="9" width="3" height="2"/>
+    <rect x="6" y="8" width="3" height="2"/>
+    <rect x="2" y="12" width="3" height="2"/>
+  </g>
+  <g fill="#b0844c">
+    <rect x="3" y="12" width="1" height="1"/>
+    <rect x="4" y="11" width="1" height="1"/>
+    <rect x="5" y="10" width="1" height="1"/>
+    <rect x="6" y="9" width="1" height="1"/>
+  </g>
+  <g fill="#6b4423">
+    <rect x="4" y="12" width="1" height="1"/>
+    <rect x="5" y="11" width="1" height="1"/>
+    <rect x="6" y="10" width="1" height="1"/>
+    <rect x="7" y="9" width="1" height="1"/>
+  </g>
+  <!-- Pommeau -->
+  <rect x="1" y="13" width="2" height="2" fill="#5a5a66"/>
+  <rect x="1" y="13" width="1" height="1" fill="#9a9aa8"/>
+
+  <!-- Tête de la masse : contour -->
+  <g fill="#26262e">
+    <rect x="8" y="1" width="6" height="8"/>
+    <rect x="7" y="2" width="8" height="6"/>
+  </g>
+  <!-- Pointes -->
+  <g fill="#c9c9d6">
+    <rect x="10" y="0" width="2" height="1"/>
+    <rect x="15" y="4" width="1" height="2"/>
+    <rect x="6" y="3" width="1" height="2"/>
+    <rect x="11" y="9" width="2" height="1"/>
+  </g>
+  <!-- Remplissage -->
+  <g fill="#6c6c7a">
+    <rect x="9" y="2" width="4" height="6"/>
+    <rect x="8" y="3" width="6" height="4"/>
+  </g>
+  <!-- Lumière -->
+  <g fill="#a7a7b8">
+    <rect x="9" y="2" width="2" height="1"/>
+    <rect x="8" y="3" width="1" height="2"/>
+    <rect x="10" y="3" width="1" height="1"/>
+  </g>
+  <!-- Ombre -->
+  <g fill="#44444f">
+    <rect x="13" y="5" width="1" height="2"/>
+    <rect x="11" y="7" width="2" height="1"/>
+    <rect x="12" y="6" width="1" height="1"/>
+  </g>
+  <!-- Cœur violet -->
+  <rect x="10" y="4" width="2" height="2" fill="#7e3fd1"/>
+  <rect x="10" y="4" width="1" height="1" fill="#c38bff"/>
+
+  <!-- Reflet d'enchantement animé -->
+  <g fill="#b46cff" opacity="0">
+    <rect x="8" y="1" width="6" height="8"/>
+    <rect x="7" y="2" width="8" height="6"/>
+    <rect x="2" y="9" width="6" height="5"/>
+    <animate attributeName="opacity" values="0;0.45;0" dur="1.6s" repeatCount="indefinite"/>
+  </g>
+</svg>

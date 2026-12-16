@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f8de0"/>
+      <stop offset="0.55" stop-color="#8cc4f2"/>
+      <stop offset="1" stop-color="#d9eefc"/>
+    </linearGradient>
+    <radialGradient id="soleil" cx="0.85" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#fff6d8" stop-opacity="0.95"/>
+      <stop offset="0.25" stop-color="#ffe9a8" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0b1a10" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="brume" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe6f5" stop-opacity="0"/>
+      <stop offset="1" stop-color="#cfe6f5" stop-opacity="0.55"/>
+    </linearGradient>
+    <!-- Profondeur de champ : le loin et le très près sont flous -->
+    <filter id="flouLoin" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.9"/></filter>
+    <filter id="flouMilieu" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.35"/></filter>
+    <filter id="flouPres" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.8"/></filter>
+    <filter id="rayons" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+  </defs>
+
+  <!-- Ciel -->
+  <rect width="64" height="80" fill="url(#ciel)"/>
+
+  <!-- Nuages doux -->
+  <g fill="#ffffff" opacity="0.7" filter="url(#flouLoin)">
+    <rect x="4" y="8" width="16" height="3"/>
+    <rect x="8" y="6" width="7" height="2"/>
+    <rect x="34" y="14" width="14" height="3"/>
+  </g>
+
+  <!-- Arrière-plan : arbres, maisons, brume (flou) -->
+  <g filter="url(#flouLoin)">
+    <rect x="0" y="34" width="64" height="12" fill="#5f8f5c"/>
+    <!-- arbres lointains -->
+    <g fill="#4a7a4a">
+      <rect x="14" y="22" width="9" height="8"/><rect x="16" y="19" width="5" height="3"/>
+      <rect x="40" y="25" width="8" height="7"/><rect x="42" y="23" width="4" height="2"/>
+      <rect x="54" y="27" width="10" height="7"/>
+    </g>
+    <g fill="#6b5236"><rect x="18" y="30" width="2" height="6"/><rect x="43" y="32" width="2" height="4"/></g>
+    <!-- maison en bois à gauche -->
+    <rect x="0" y="24" width="11" height="14" fill="#c49a5e"/>
+    <rect x="0" y="22" width="12" height="3" fill="#8a6239"/>
+    <rect x="3" y="28" width="3" height="3" fill="#5a3f22"/>
+    <rect x="0" y="30" width="11" height="1" fill="#a97f48"/>
+    <rect x="0" y="34" width="11" height="1" fill="#a97f48"/>
+    <!-- maison à droite -->
+    <rect x="52" y="30" width="12" height="9" fill="#c9a36a"/>
+    <rect x="51" y="28" width="13" height="3" fill="#8a6239"/>
+    <rect x="56" y="33" width="3" height="3" fill="#5a3f22"/>
+    <!-- brume atmosphérique -->
+    <rect x="0" y="18" width="64" height="28" fill="url(#brume)"/>
+  </g>
+
+  <!-- Plan moyen : champ de blé et herbe (net) -->
+  <g filter="url(#flouMilieu)">
+    <rect x="0" y="44" width="64" height="14" fill="#6aae45"/>
+    <g fill="#88c95a">
+      <rect x="0" y="44" width="64" height="1"/>
+      <rect x="6" y="48" width="4" height="1"/><rect x="30" y="47" width="5" height="1"/><rect x="50" y="49" width="4" height="1"/>
+    </g>
+    <!-- rangées de blé -->
+    <g fill="#c8c05a">
+      <rect x="22" y="41" width="1" height="4"/><rect x="24" y="40" width="1" height="5"/><rect x="26" y="41" width="1" height="4"/>
+      <rect x="28" y="40" width="1" height="5"/><rect x="30" y="41" width="1" height="4"/><rect x="32" y="40" width="1" height="5"/>
+      <rect x="34" y="41" width="1" height="4"/><rect x="36" y="40" width="1" height="5"/>
+    </g>
+    <g fill="#9fcf55">
+      <rect x="23" y="42" width="1" height="3"/><rect x="27" y="42" width="1" height="3"/><rect x="31" y="42" width="1" height="3"/><rect x="35" y="42" width="1" height="3"/>
+    </g>
+    <!-- chemin de terre -->
+    <rect x="40" y="46" width="24" height="3" fill="#a88456"/>
+    <rect x="44" y="49" width="20" height="2" fill="#8f6c42"/>
+  </g>
+
+  <!-- Premier plan : hautes herbes très floues -->
+  <g filter="url(#flouPres)">
+    <rect x="0" y="58" width="64" height="22" fill="#4f9a34"/>
+    <g fill="#6fbf45">
+      <rect x="2" y="52" width="2" height="10"/><rect x="5" y="54" width="2" height="8"/><rect x="9" y="50" width="2" height="12"/>
+      <rect x="14" y="55" width="2" height="7"/><rect x="47" y="53" width="2" height="9"/><rect x="52" y="50" width="2" height="12"/>
+      <rect x="56" y="54" width="2" height="8"/><rect x="60" y="51" width="2" height="11"/>
+    </g>
+    <g fill="#3a7d27">
+      <rect x="0" y="66" width="64" height="14"/>
+      <rect x="7" y="60" width="3" height="6"/><rect x="20" y="62" width="4" height="4"/><rect x="40" y="61" width="3" height="5"/><rect x="58" y="60" width="3" height="6"/>
+    </g>
+    <g fill="#2c6420"><rect x="0" y="72" width="64" height="8"/></g>
+  </g>
+
+  <!-- Lumière : halo du soleil + rayons (god rays) -->
+  <rect width="64" height="80" fill="url(#soleil)"/>
+  <g fill="#fff4c9" opacity="0.28" filter="url(#rayons)">
+    <polygon points="64,0 58,0 20,80 30,80"/>
+    <polygon points="64,4 64,10 44,80 38,80"/>
+    <polygon points="52,0 46,0 0,62 0,74"/>
+  </g>
+
+  <!-- Vignettage -->
+  <rect width="64" height="80" fill="url(#vignette)"/>
+</svg>
