@@ -80,6 +80,47 @@
 }
 
 
+/* Case Anisse */
+#YOUSFI {
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#YOUSFI:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #8b5cf6;
+}
+
+/* Chauves-souris */
+#YOUSFI::before {
+    content: "🦇 🦇 🦇";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 25px;
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+}
+
+#YOUSFI:hover::before {
+    animation: batsFly 1.5s ease-out infinite;
+}
+
+@keyframes batsFly {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    30% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -180%) scale(1.5);
+    }
+}
 /* =====================================================
    ☢️ THEROND - APOCALYPSE ULTIMATE EDITION
    ===================================================== */
