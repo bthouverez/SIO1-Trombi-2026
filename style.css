@@ -1,0 +1,94 @@
+#BRIDAY {
+    background-color: #1B3022 !important; /* Vert forêt profond */
+    border: 8px solid #5D4037 !important; /* Cadre en bois brun */
+    border-radius: 25px !important; /* Coins très arrondis pour le cadre */
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    padding: 20px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative; /* Nécessaire pour le positionnement des feuilles */
+    overflow: hidden; /* Pour que les feuilles restent à l'intérieur du cadre */
+}
+
+#BRIDAY:hover {
+    transform: translateY(-10px) scale(1.03);
+    border-color: #8D6E63 !important; /* Le bois s'éclaircit au survol */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+#BRIDAY a {
+    display: block;
+    border-radius: 15px;
+    overflow: hidden; /* Pour que l'image ne dépasse pas des bords arrondis */
+    border: 3px solid #8D6E63;
+    margin-bottom: 15px;
+    height: 200px;
+    z-index: 1;
+}
+
+#BRIDAY img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#BRIDAY p {
+    color: #F5F5DC; /* Couleur beige/crème pour le texte */
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    z-index: 1;
+}
+
+/* Animation des feuilles */
+#BRIDAY::before,
+#BRIDAY::after {
+    content: "";
+    position: absolute;
+    top: -50px;
+    width: 20px;
+    height: 20px;
+    background-color: #4CAF50; /* Vert feuille */
+    border-radius: 0 100% 0 100%; /* Forme de feuille simplifiée */
+    opacity: 0.7;
+    animation: fall 6s infinite linear;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Feuille 1 */
+#BRIDAY::before {
+    left: 10%;
+    animation-duration: 5s;
+    animation-delay: 0s;
+}
+
+/* Feuille 2 */
+#BRIDAY::after {
+    right: 15%;
+    animation-duration: 7s;
+    animation-delay: 2s;
+    transform: rotate(180deg);
+    background-color: #388E3C; /* Une nuance légèrement différente */
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(300px) rotate(360deg) translateX(50px);
+        opacity: 0;
+    }
+}
