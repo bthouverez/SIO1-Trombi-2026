@@ -1,42 +1,64 @@
-
 /* Case Anisse */
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
 #YOUSFI {
     position: relative;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: float 4s ease-in-out infinite,
+               pulseGlow 2.5s ease-in-out infinite;
 }
 
-#YOUSFI:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 20px #8b5cf6;
+/* Bordure néon qui tourne */
+#YOUSFI::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    padding: 3px;
+    background: conic-gradient(from var(--angle),
+        #8b5cf6, #ec4899, #22d3ee, #8b5cf6);
+    -webkit-mask: linear-gradient(#000 0 0) content-box,
+                  linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: spin 3s linear infinite;
+    pointer-events: none;
 }
 
-/* Chauves-souris */
+/* Chauves-souris qui traversent en boucle */
 #YOUSFI::before {
     content: "🦇 🦇 🦇";
     position: absolute;
     top: 50%;
-    left: 50%;
+    left: -30%;
     font-size: 25px;
-    opacity: 0;
-    pointer-events: none;
     white-space: nowrap;
-    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 2;
+    animation: batsFly 4s linear infinite;
 }
 
-#YOUSFI:hover::before {
-    animation: batsFly 1.5s ease-out infinite;
+@keyframes spin {
+    to { --angle: 360deg; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 12px #8b5cf6, 0 0 30px rgba(139, 92, 246, .4); }
+    50%      { box-shadow: 0 0 25px #ec4899, 0 0 60px rgba(236, 72, 153, .6); }
 }
 
 @keyframes batsFly {
-    0% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.5);
-    }
-    30% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-        transform: translate(-50%, -180%) scale(1.5);
-    }
+    0%   { left: -30%; opacity: 0; transform: translateY(-50%) scale(.6); }
+    15%  { opacity: 1; }
+    50%  { transform: translateY(-120%) scale(1.2); }
+    85%  { opacity: 1; }
+    100% { left: 110%; opacity: 0; transform: translateY(-50%) scale(.8); }
 }
