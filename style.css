@@ -944,3 +944,27 @@ li:has(img[src*="LOPS/photo-Tony.jpg"]):hover img {
         box-shadow: 0 0 25px #00ccff;
     }
 }
+
+
+/* Cadre de AKKAFA Ibrahim */
+#AKKAFA {
+    border: 4px solid #525;
+    border-radius: 15px;
+    background-color: #5252;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 5px 15px #5255;
+    transition: 0.3s;
+}
+
+#AKKAFA img {
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* Animation quand la souris passe dessus */
+#AKKAFA:hover {
+    transform: translateY(-8px) scale(1.05);
+    background-color: #5255;
+    box-shadow: 0 15px 30px #5258;
+}
