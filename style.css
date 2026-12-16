@@ -79,6 +79,211 @@
   #THOUVEREZ { transition: none; }
 }
 
+/* Animations spatiales sur la case #KACAR */
+@keyframes flottement-spatial {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes supernova-halo {
+    0%, 100% {
+        border-color: #6366f1;
+        box-shadow:
+            0 0 14px rgba(99, 102, 241, 0.45),
+            0 0 28px rgba(168, 85, 247, 0.25),
+            inset 0 0 18px rgba(56, 189, 248, 0.15);
+    }
+    50% {
+        border-color: #38bdf8;
+        box-shadow:
+            0 0 24px rgba(56, 189, 248, 0.75),
+            0 0 46px rgba(249, 115, 22, 0.45),
+            inset 0 0 28px rgba(168, 85, 247, 0.3);
+    }
+}
+
+@keyframes etoiles-derive {
+    0% {
+        background-position:
+            top 8px left 8px,
+            top 8px right 8px,
+            bottom 8px left 8px,
+            bottom 8px right 8px,
+            0% 0%,
+            center center,
+            center center;
+    }
+    50% {
+        background-position:
+            top 5px left 11px,
+            top 11px right 5px,
+            bottom 11px left 5px,
+            bottom 5px right 11px,
+            100% 100%,
+            center center,
+            center center;
+    }
+    100% {
+        background-position:
+            top 8px left 8px,
+            top 8px right 8px,
+            bottom 8px left 8px,
+            bottom 8px right 8px,
+            0% 0%,
+            center center,
+            center center;
+    }
+}
+
+@keyframes onde-choc-clic {
+    0% {
+        box-shadow:
+            0 0 10px rgba(250, 204, 21, 0.9),
+            0 0 25px rgba(249, 115, 22, 0.8),
+            inset 0 0 12px rgba(251, 146, 60, 0.5);
+    }
+    100% {
+        box-shadow:
+            0 0 45px rgba(250, 204, 21, 0.95),
+            0 0 90px rgba(239, 68, 68, 0.75),
+            inset 0 0 36px rgba(251, 146, 60, 0.75);
+    }
+}
+
+/* Cadre spatial principal de KACAR Muhammet */
+#KACAR {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-color: #6366f1 !important;
+    background-color: #090d16 !important;
+    border-width: 2px !important;
+    border-radius: 14px;
+    padding: 38px 24px !important;
+    animation:
+        flottement-spatial 4.5s ease-in-out infinite,
+        supernova-halo 3.2s ease-in-out infinite,
+        etoiles-derive 8s ease-in-out infinite;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+    /* 4 icônes aux coins + nébuleuse + voile sombre + fond Grand Terrassement */
+    background-image:
+        url("https://cdn-icons-png.flaticon.com/512/1828/1828884.png"),
+        url("https://cdn-icons-png.flaticon.com/512/733/733553.png"),
+        url("https://cdn-icons-png.flaticon.com/512/1006/1006363.png"),
+        url("https://cdn-icons-png.flaticon.com/512/2103/2103665.png"),
+        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.35) 0%, transparent 35%),
+        linear-gradient(rgba(9, 13, 22, 0.52), rgba(15, 23, 42, 0.62)),
+        url("KACAR/grand-terrassement.jpg");
+
+    background-position:
+        top 8px left 8px,
+        top 8px right 8px,
+        bottom 8px left 8px,
+        bottom 8px right 8px,
+        0% 0%,
+        center center,
+        center center;
+
+    background-size:
+        26px 26px,
+        26px 26px,
+        26px 26px,
+        26px 26px,
+        180% 180%,
+        cover,
+        cover;
+
+    background-repeat: no-repeat;
+}
+
+/* Effet supernova au survol */
+#KACAR:hover {
+    animation: none;
+    transform: translateY(-6px) scale(1.02);
+    border-color: #f97316 !important;
+    box-shadow:
+        0 0 25px rgba(249, 115, 22, 0.75),
+        0 0 55px rgba(168, 85, 247, 0.55),
+        0 0 80px rgba(56, 189, 248, 0.35);
+    background-size:
+        30px 30px,
+        30px 30px,
+        30px 30px,
+        30px 30px,
+        220% 220%,
+        cover,
+        cover;
+}
+
+/* Onde de choc / flash pendant l'appui du clic */
+#KACAR:active {
+    animation: onde-choc-clic 0.35s ease-out forwards;
+    transform: scale(0.96);
+    border-color: #facc15 !important;
+}
+
+/* Centrage du lien et de la photo au milieu */
+#KACAR a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 12px;
+    z-index: 2;
+}
+
+/* Photo centrée avec aura spatiale */
+#KACAR img {
+    display: block;
+    margin: 0 auto;
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #38bdf8;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+#KACAR:hover img {
+    transform: scale(1.07);
+    border-color: #f97316;
+    box-shadow: 0 0 24px rgba(249, 115, 22, 0.75);
+}
+
+#KACAR:active img {
+    transform: scale(1.14);
+    border-color: #facc15;
+    box-shadow: 0 0 30px rgba(250, 204, 21, 0.95);
+}
+
+/* Texte centré bien lisible */
+#KACAR p {
+    width: 100%;
+    text-align: center;
+    margin-top: 12px;
+    font-weight: 700;
+    color: #f8fafc;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.8), 0 2px 6px rgba(0, 0, 0, 0.9);
+    letter-spacing: 0.4px;
+    transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+    z-index: 2;
+}
+
+#KACAR:hover p {
+    color: #fde047;
+    text-shadow: 0 0 14px rgba(249, 115, 22, 0.95), 0 2px 8px rgba(0, 0, 0, 0.95);
+    transform: scale(1.05);
+}
 /* ===== MA case uniquement ===== */
 
 #REYNAUD {
