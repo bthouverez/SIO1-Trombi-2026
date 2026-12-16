@@ -78,3 +78,6 @@
   #THOUVEREZ::before { animation: none; }
   #THOUVEREZ { transition: none; }
 }
+#DAOUD {
+    border: 4px solid #16a34a;
+}
