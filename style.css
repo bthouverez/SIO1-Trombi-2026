@@ -521,71 +521,6 @@
     75% { transform: translate(-3px, -3px); }
 }
 
-/* Case Anisse */
-@property --angle {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: false;
-}
-
-#YOUSFI {
-    position: relative;
-    animation: float 4s ease-in-out infinite,
-               pulseGlow 2.5s ease-in-out infinite;
-}
-
-/* Bordure néon qui tourne */
-#YOUSFI::after {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border-radius: inherit;
-    padding: 3px;
-    background: conic-gradient(from var(--angle),
-        #8b5cf6, #ec4899, #22d3ee, #8b5cf6);
-    -webkit-mask: linear-gradient(#000 0 0) content-box,
-                  linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    animation: spin 3s linear infinite;
-    pointer-events: none;
-}
-
-/* Chauves-souris qui traversent en boucle */
-#YOUSFI::before {
-    content: "🦇 🦇 🦇";
-    position: absolute;
-    top: 50%;
-    left: -30%;
-    font-size: 25px;
-    white-space: nowrap;
-    pointer-events: none;
-    z-index: 2;
-    animation: batsFly 4s linear infinite;
-}
-
-@keyframes spin {
-    to { --angle: 360deg; }
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-8px); }
-}
-
-@keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 0 12px #8b5cf6, 0 0 30px rgba(139, 92, 246, .4); }
-    50%      { box-shadow: 0 0 25px #ec4899, 0 0 60px rgba(236, 72, 153, .6); }
-}
-
-@keyframes batsFly {
-    0%   { left: -30%; opacity: 0; transform: translateY(-50%) scale(.6); }
-    15%  { opacity: 1; }
-    50%  { transform: translateY(-120%) scale(1.2); }
-    85%  { opacity: 1; }
-    100% { left: 110%; opacity: 0; transform: translateY(-50%) scale(.8); }
-}
-
 /* =====================================================
    ☢️ THEROND - APOCALYPSE ULTIMATE EDITION
    ===================================================== */
@@ -1514,75 +1449,6 @@ li:has(img[src*="Marwan"]):hover {
         animation: none;
     }
 }
-
-/* ===== CHALIN Selina ===== */
-
-/* Cadre : bande noire à points blancs, fond gris, bord estompé */
-#CHALIN {
-  border: 6px solid transparent;
-  color: black;
-  box-shadow: inset 0 0 20px 5px black;
-  background:
-    linear-gradient(#9a9a9a, #9a9a9a) padding-box,
-    radial-gradient(circle, white 2.5px, transparent 3px) 0 0    / 12px 6px repeat-x border-box,
-    radial-gradient(circle, white 2.5px, transparent 3px) 0 100% / 12px 6px repeat-x border-box,
-    radial-gradient(circle, white 2.5px, transparent 3px) 0 0    / 6px 12px repeat-y border-box,
-    radial-gradient(circle, white 2.5px, transparent 3px) 100% 0 / 6px 12px repeat-y border-box,
-    black;
-}
-
-/* Les points tournent au survol */
-#CHALIN:hover {
-  animation: points-chalin 0.6s linear infinite;
-}
-
-/* Photo cachée pendant 10 s, puis fondu */
-#CHALIN img {
-  display: block;
-  animation: apparition-chalin 1s 10s both;
-}
-
-/* Carré noir pendant le chargement */
-#CHALIN a {
-  display: inline-block;
-  position: relative;
-  background-color: black;
-  animation: fond-chalin 0.3s 10s forwards;
-}
-
-/* Spinner à petits points */
-#CHALIN a::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  border-radius: 50%;
-  z-index: 1;
-  box-shadow:
-    0 -18px 0 white,
-    13px -13px 0 rgba(255, 255, 255, 0.875),
-    18px 0 0 rgba(255, 255, 255, 0.75),
-    13px 13px 0 rgba(255, 255, 255, 0.625),
-    0 18px 0 rgba(255, 255, 255, 0.5),
-    -13px 13px 0 rgba(255, 255, 255, 0.375),
-    -18px 0 0 rgba(255, 255, 255, 0.25),
-    -13px -13px 0 rgba(255, 255, 255, 0.125);
-  animation:
-    tourne-chalin 1s steps(8) infinite,
-    disparait-chalin 0.3s 10s forwards;
-}
-
-@keyframes points-chalin {
-  from { background-position: 0 0, 0 0,    12px 100%, 0 12px, 100% 0; }
-  to   { background-position: 0 0, 12px 0, 0 100%,    0 0,    100% 12px; }
-}
-@keyframes apparition-chalin { from { opacity: 0; } to { opacity: 1; } }
-@keyframes tourne-chalin     { to { transform: rotate(360deg); } }
-@keyframes disparait-chalin  { to { opacity: 0; } }
-@keyframes fond-chalin       { to { background-color: transparent; } }
 
 @property --galaxy-spin {
   syntax: "<angle>";
@@ -2671,3 +2537,224 @@ li:has(img[src*="LOPS/photo-Tony.jpg"]):hover img {
   to { background-position: 200% 0; }
 }
 
+/* ===== Case Anisse (CSS only) ===== */
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+ 
+#YOUSFI {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 4px solid transparent;
+    /* fond sombre + bordure néon rotative */
+    background:
+        linear-gradient(#05020a, #05020a) padding-box,
+        conic-gradient(from var(--angle),
+            #8b5cf6, #ec4899, #22d3ee, #000, #8b5cf6) border-box;
+    animation:
+        spin 3s linear infinite,
+        float 5s ease-in-out infinite,
+        pulseGlow 2.5s ease-in-out infinite,
+        thunder 8s infinite;
+}
+ 
+/* ===== IMAGE : tourne sur elle-même au survol ===== */
+#YOUSFI img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.15) saturate(1.2);
+    transition: filter .5s ease;
+}
+ 
+#YOUSFI:hover img {
+    animation: selfSpin 1.2s linear infinite;
+    filter: contrast(1.3) saturate(1.6) drop-shadow(0 0 25px #8b5cf6);
+}
+ 
+/* ===== CHAUVES-SOURIS sur tout le cadre ===== */
+#YOUSFI::before {
+    content:
+        "🦇      🦇   🦇      🦇\A"
+        "   🦇  🦇      🦇   🦇  \A"
+        "🦇   🦇     🦇  🦇     🦇\A"
+        "     🦇  🦇     🦇   🦇  \A"
+        "🦇      🦇   🦇   🦇     \A"
+        "  🦇  🦇     🦇      🦇  \A"
+        "🦇     🦇  🦇     🦇   🦇\A"
+        "   🦇     🦇   🦇  🦇    ";
+    white-space: pre;
+    position: absolute;
+    top: 0;
+    left: -130%;
+    z-index: 4;
+    font-size: 26px;
+    line-height: 1.5;
+    pointer-events: none;
+    filter: drop-shadow(0 0 6px #8b5cf6);
+    animation:
+        batsAcross 6s linear infinite,
+        batsWobble 1.2s ease-in-out infinite;
+}
+ 
+@keyframes batsAcross {
+    to { left: 110%; }
+}
+ 
+@keyframes batsWobble {
+    0%, 100% { translate: 0 -12px; rotate: -3deg; }
+    50%      { translate: 0  12px; rotate:  3deg; }
+}
+ 
+/* ===== ÉCLAIRS NOIRS (4 éclairs différents, un par impact) ===== */
+#YOUSFI::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 320' preserveAspectRatio='none'%3E%3Cg fill='%23000'%3E%3Cpolygon points='88,0 112,0 94,112 133,112 69,320 85,160 50,160'/%3E%3Cpolygon points='500,0 524,0 506,112 545,112 481,320 497,160 462,160'/%3E%3Cpolygon points='740,0 764,0 746,112 785,112 721,320 737,160 702,160'/%3E%3Cpolygon points='1120,0 1144,0 1126,112 1165,112 1101,320 1117,160 1082,160'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 400% 100%;
+    background-repeat: no-repeat;
+    opacity: 0;
+    filter: drop-shadow(0 0 4px #c084fc)
+            drop-shadow(0 0 14px #8b5cf6)
+            drop-shadow(0 0 30px #ec4899);
+    animation: bolts 8s infinite;
+}
+ 
+@keyframes bolts {
+    0%, 8%   { opacity: 0; background-position: 0% 0; }
+    10%      { opacity: 1; background-position: 0% 0; }
+    11%      { opacity: .2; }
+    12%      { opacity: 1; }
+    14%, 33% { opacity: 0; background-position: 0% 0; }
+ 
+    33.1%    { background-position: 33.333% 0; }
+    35%      { opacity: 1; background-position: 33.333% 0; }
+    36%      { opacity: .2; }
+    37%      { opacity: 1; }
+    39%, 58% { opacity: 0; background-position: 33.333% 0; }
+ 
+    58.1%    { background-position: 66.666% 0; }
+    60%      { opacity: 1; background-position: 66.666% 0; }
+    61%      { opacity: .2; }
+    62%      { opacity: 1; }
+    64%, 83% { opacity: 0; background-position: 66.666% 0; }
+ 
+    83.1%    { background-position: 100% 0; }
+    85%      { opacity: 1; background-position: 100% 0; }
+    86%      { opacity: .2; }
+    87%      { opacity: 1; }
+    89%, 100%{ opacity: 0; background-position: 100% 0; }
+}
+ 
+/* ===== ANIMATIONS GÉNÉRALES ===== */
+@keyframes spin {
+    to { --angle: 360deg; }
+}
+ 
+@keyframes selfSpin {
+    from { transform: rotate(0deg)   scale(1.25); }
+    to   { transform: rotate(360deg) scale(1.25); }
+}
+ 
+@keyframes float {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -10px; }
+}
+ 
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 15px #8b5cf6, 0 0 40px rgba(139,92,246,.5); }
+    50%      { box-shadow: 0 0 30px #ec4899, 0 0 80px rgba(236,72,153,.7); }
+}
+ 
+/* Flash + tremblement à chaque coup de foudre */
+@keyframes thunder {
+    0%, 8%, 14%, 33%, 39%, 58%, 64%, 83%, 89%, 100% {
+        filter: none; transform: translate(0, 0);
+    }
+    10%, 35%, 60%, 85% {
+        filter: brightness(2.2) contrast(1.4) hue-rotate(20deg);
+        transform: translate(-4px, 2px);
+    }
+    11%, 36%, 61%, 86% {
+        filter: brightness(.4);
+        transform: translate(5px, -3px);
+    }
+    12%, 37%, 62%, 87% {
+        filter: brightness(1.8) hue-rotate(-20deg);
+        transform: translate(-3px, -2px);
+    }
+}
+
+/* ===== CHALIN Selina ===== */
+
+/* Cadre : bande noire à points blancs qui tournent en permanence, fond gris, bord estompé */
+#CHALIN {
+  border: 6px solid transparent;
+  color: black;
+  box-shadow: inset 0 0 20px 5px black;
+  background:
+    linear-gradient(#9a9a9a, #9a9a9a) padding-box,
+    radial-gradient(circle, white 2.5px, transparent 3px) 0 0    / 12px 6px repeat-x border-box,
+    radial-gradient(circle, white 2.5px, transparent 3px) 0 100% / 12px 6px repeat-x border-box,
+    radial-gradient(circle, white 2.5px, transparent 3px) 0 0    / 6px 12px repeat-y border-box,
+    radial-gradient(circle, white 2.5px, transparent 3px) 100% 0 / 6px 12px repeat-y border-box,
+    black;
+  animation: points-chalin 0.6s linear infinite;
+}
+
+/* Photo cachée pendant 5 s, puis fondu */
+#CHALIN img {
+  display: block;
+  animation: apparition-chalin 1s 5s both;
+}
+
+/* Carré noir pendant le chargement */
+#CHALIN a {
+  display: inline-block;
+  position: relative;
+  background-color: black;
+  animation: fond-chalin 0.3s 5s forwards;
+}
+
+/* Spinner à petits points */
+#CHALIN a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  z-index: 1;
+  box-shadow:
+    0 -18px 0 white,
+    13px -13px 0 rgba(255, 255, 255, 0.875),
+    18px 0 0 rgba(255, 255, 255, 0.75),
+    13px 13px 0 rgba(255, 255, 255, 0.625),
+    0 18px 0 rgba(255, 255, 255, 0.5),
+    -13px 13px 0 rgba(255, 255, 255, 0.375),
+    -18px 0 0 rgba(255, 255, 255, 0.25),
+    -13px -13px 0 rgba(255, 255, 255, 0.125);
+  animation:
+    tourne-chalin 1s steps(8) infinite,
+    disparait-chalin 0.3s 5s forwards;
+}
+
+@keyframes points-chalin {
+  from { background-position: 0 0, 0 0,    12px 100%, 0 12px, 100% 0; }
+  to   { background-position: 0 0, 12px 0, 0 100%,    0 0,    100% 12px; }
+}
+@keyframes apparition-chalin { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tourne-chalin     { to { transform: rotate(360deg); } }
+@keyframes disparait-chalin  { to { opacity: 0; } }
+@keyframes fond-chalin       { to { background-color: transparent; } }
