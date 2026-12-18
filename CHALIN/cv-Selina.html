@@ -1,3 +1,262 @@
 <link rel="stylesheet" href="style.css">
-<img src=CVCHALINEN_page-0001.jpg style="width: 600px; height: auto;">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV - Selina CHALIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Couleurs et polices ===== */
+    :root {
+      --creme: #fdf9f5;
+      --beige: #f1e8df;
+      --beige-fonce: #e4d6c8;
+      --brun: #3b2a22;
+      --brun-doux: #6b5446;
+      --fond-page: #eae3dc;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--fond-page);
+      font-family: "Quicksand", sans-serif;
+      color: var(--brun);
+      padding: 40px 16px;
+    }
+
+    /* ===== La feuille du CV ===== */
+    .cv {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--creme);
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      box-shadow: 0 10px 40px rgba(59, 42, 34, 0.15);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    /* ===== Colonne de gauche ===== */
+    .sidebar {
+      background: var(--beige);
+      margin: 60px 0 0 40px;
+      padding: 30px 22px 40px;
+      border-radius: 110px 110px 0 0;   /* forme en arche */
+    }
+
+    .photo {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 70px;
+      border-radius: 50%;
+      border: 6px solid white;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(59, 42, 34, 0.2);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .photo:hover img { transform: scale(1.08); }
+
+    .contact { list-style: none; margin-bottom: 50px; }
+
+    .contact li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      margin-bottom: 20px;
+      word-break: break-all;
+    }
+
+    .contact svg {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      fill: var(--brun);
+    }
+
+    .contact a { color: inherit; text-decoration: none; }
+    .contact a:hover { text-decoration: underline; }
+
+    .sidebar h2 {
+      font-family: "League Spartan", sans-serif;
+      font-size: 17px;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .langues { list-style: none; margin-bottom: 50px; }
+    .langues li { font-size: 13px; letter-spacing: 0.5px; margin-bottom: 8px; }
+
+    .interets { padding-left: 26px; }
+    .interets li { font-size: 15px; letter-spacing: 0.5px; margin-bottom: 8px; }
+
+    /* ===== Colonne de droite ===== */
+    .main { padding: 90px 40px 50px 40px; }
+
+    .main h1 {
+      font-family: "Quicksand", sans-serif;
+      font-weight: 500;
+      font-size: 38px;
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .intro {
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--brun-doux);
+      margin-bottom: 60px;
+    }
+
+    .main h2 {
+      font-family: "League Spartan", sans-serif;
+      font-size: 22px;
+      margin-bottom: 14px;
+      position: relative;
+      display: inline-block;
+    }
+
+    /* petit trait sous les titres */
+    .main h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 40%;
+      height: 3px;
+      background: var(--beige-fonce);
+      border-radius: 3px;
+      transition: width 0.4s;
+    }
+
+    .main section:hover h2::after { width: 100%; }
+
+    .main section { margin-bottom: 50px; }
+
+    .formation p {
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--brun-doux);
+      margin-bottom: 18px;
+    }
+
+    .competences ul { padding-left: 16px; }
+    .competences li {
+      font-size: 12.5px;
+      letter-spacing: 0.4px;
+      line-height: 1.9;
+      color: var(--brun-doux);
+    }
+
+    .experience ul { padding-left: 16px; }
+    .experience li {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+
+    /* ===== Sur téléphone : une seule colonne ===== */
+    @media (max-width: 700px) {
+      .cv { grid-template-columns: 1fr; }
+      .sidebar { margin: 30px 20px 0; border-radius: 110px 110px 20px 20px; }
+      .main { padding: 40px 24px; }
+      .main h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cv">
+
+    <!-- Colonne de gauche -->
+    <aside class="sidebar">
+      <div class="photo">
+        <img src="photo-Selina.jpg" alt="Selina CHALIN">
+      </div>
+
+      <ul class="contact">
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+          <a href="tel:+33771879825">+33 7 71 87 98 25</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <a href="mailto:selinachalin1@gmail.com">selinachalin1@gmail.com</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3z"/></svg>
+          Lyon, FRANCE
+        </li>
+      </ul>
+
+      <h2>LANGUAGES</h2>
+      <ul class="langues">
+        <li>English - C1</li>
+        <li>Turkish - native</li>
+        <li>French - C2</li>
+      </ul>
+
+      <h2>INTERESTS</h2>
+      <ul class="interets">
+        <li>Video games</li>
+        <li>Game modding</li>
+        <li>3d Blender</li>
+        <li>Illustration Procreate</li>
+      </ul>
+    </aside>
+
+    <!-- Colonne de droite -->
+    <main class="main">
+      <h1>Selina CHALIN</h1>
+
+      <p class="intro">
+        IT student BTEC Higher National diploma looking for a 6-week Erasmus+
+        internship in game development / hardware<br>
+        (between May 24 – July 2, 2027)
+      </p>
+
+      <section class="formation">
+        <h2>EDUCATION</h2>
+        <p>BTEC Higher National diploma – 2-year IT degree, CSND Business School, France – 2026-2028</p>
+        <p>High School Diploma with Merit - European Section, English<br>Val de Saône High School 2018-2021</p>
+      </section>
+
+      <section class="competences">
+        <h2>SKILLS</h2>
+        <ul>
+          <li>Programming: Java (basics), Python, HTML and C.</li>
+          <li>Hardware: PC building, component identification, troubleshooting</li>
+          <li>Systems: Windows installation and configuration</li>
+          <li>Virtualisation: VMware, VirtualBox</li>
+          <li>Tools: Roblox Studio, Cisco Networking Academy, Blender.</li>
+        </ul>
+      </section>
+
+      <section class="experience">
+        <h2>WORK EXPERIENCE</h2>
+        <ul>
+          <li>Fashion Advisor – Kiabi, Champagne-au-Mont-d'Or – March 2024 to present</li>
+          <li>Crew member – McDonald's, Genay – Summer 2022</li>
+          <li>Trained as a flight attendant – Eurowings, Stockholm – 2023</li>
+          <li>Internship – Stanley Black &amp; Decker – February 2018</li>
+        </ul>
+      </section>
+    </main>
+
+  </div>
+
+</body>
+</html>
