@@ -1,15 +1,348 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
-    <meta charset="utf-8">
-    <title>CV de Elyasse Ouchikh</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV de Elyasse Ouchikh — Le BGGGGG intersidéral de la SIO</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    animation: {
+                        'aurora-slow': 'aurora 14s ease-in-out infinite alternate',
+                        'float-gentle': 'floatGentle 5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        aurora: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(35px, -25px) scale(1.08)' },
+                            '100%': { transform: 'translate(-25px, 20px) scale(0.96)' },
+                        },
+                        floatGentle: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050814;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Grille cyber animée en arrière-plan */
+        .cyber-grid {
+            background-size: 46px 46px;
+            background-image:
+                linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 92, 246, 0.045) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at 50% 25%, black 40%, transparent 88%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 25%, black 40%, transparent 88%);
+            animation: gridDrift 25s linear infinite;
+        }
+
+        @keyframes gridDrift {
+            0% { background-position: 0 0; }
+            100% { background-position: 46px 46px; }
+        }
+
+        /* Carte Glassmorphism */
+        .glass-panel {
+            background: rgba(13, 19, 38, 0.74);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .glass-subcard {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .glass-subcard:hover {
+            background: rgba(20, 31, 56, 0.85);
+            border-color: rgba(34, 211, 238, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -10px rgba(34, 211, 238, 0.18);
+        }
+
+        /* Titre Néon Cyan / Violet */
+        .neon-gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #22d3ee 45%, #a855f7 85%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 28px rgba(34, 211, 238, 0.28));
+        }
+
+        /* Halo rotatif autour de la photo */
+        .neon-ring-spin {
+            background: conic-gradient(from 0deg, #22d3ee, #8b5cf6, #ec4899, #22d3ee);
+            animation: spinSlow 6s linear infinite;
+        }
+        @keyframes spinSlow {
+            100% { transform: rotate(360deg); }
+        }
+
+        .photo-shadow {
+            box-shadow: 0 0 35px rgba(34, 211, 238, 0.35), 0 0 70px rgba(139, 92, 246, 0.25);
+        }
+
+        /* Bouton d'action principal cyber */
+        .btn-primary-cyber {
+            background: linear-gradient(90deg, #06b6d4, #7c3aed, #06b6d4);
+            background-size: 200% auto;
+            transition: all 0.35s ease;
+            box-shadow: 0 8px 28px -4px rgba(124, 58, 237, 0.55);
+        }
+        .btn-primary-cyber:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px -2px rgba(34, 211, 238, 0.65);
+        }
+
+        /* Mode plein écran de la visionneuse PDF */
+        .pdf-viewer-fullscreen {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 60 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+        }
+        .pdf-viewer-fullscreen .pdf-frame-target {
+            height: calc(100vh - 54px) !important;
+        }
+
+        /* Styles optimisés pour l'impression / export PDF */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .glass-panel, .glass-subcard {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+                color: #0f172a !important;
+            }
+            .neon-gradient-text {
+                background: none !important;
+                -webkit-text-fill-color: #0f172a !important;
+                color: #0f172a !important;
+                filter: none !important;
+            }
+            .text-slate-300, .text-slate-400, .text-cyan-300, .text-violet-300, .text-amber-200 {
+                color: #334155 !important;
+            }
+            .text-white {
+                color: #0f172a !important;
+            }
+            #view-web-cv {
+                display: block !important;
+            }
+            #view-pdf-doc {
+                display: none !important;
+            }
+        }
+    </style>
 </head>
-<body>
-    <h1>OUCHIKH Elyasse</h1>
-    <img src="photo-Elyasse.jpg" alt="OUCHIKH Elyasse" width="200">
+<body class="min-h-screen relative selection:bg-cyan-400/30 selection:text-cyan-100">
 
-    <p><a href="cv-Elyasse.pdf">Télécharger mon CV en PDF</a></p>
+    <!-- Canvas pour les confettis/étoiles festifs -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 no-print"></canvas>
 
-    <iframe src="cv-Elyasse.pdf" width="100%" height="1000"></iframe>
-</body>
-</html>
+    <!-- Grille cyber & Aurores boréales douces cyan / violet -->
+    <div class="fixed inset-0 cyber-grid pointer-events-none z-0 no-print"></div>
+    <div class="fixed -top-28 -left-24 w-[46vw] h-[46vw] rounded-full bg-cyan-500/15 blur-[135px] pointer-events-none animate-aurora-slow z-0 no-print"></div>
+    <div class="fixed top-1/3 -right-28 w-[42vw] h-[42vw] rounded-full bg-violet-600/15 blur-[140px] pointer-events-none animate-aurora-slow z-0 no-print" style="animation-delay: -5s;"></div>
+    <div class="fixed -bottom-32 left-1/4 w-[40vw] h-[40vw] rounded-full bg-fuchsia-600/10 blur-[130px] pointer-events-none animate-aurora-slow z-0 no-print" style="animation-delay: -9s;"></div>
+
+    <!-- Barre supérieure avec statut & Dédicace interactive Mr Thouverez -->
+    <header class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-2 flex flex-wrap items-center justify-between gap-3 no-print">
+        <!-- Indicateur statut -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-slate-900/80 border border-slate-800/90 backdrop-blur-md font-mono text-xs text-slate-300">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+            </span>
+            <span>BTS SIO • <span class="text-cyan-400 font-semibold">SYSTÈMES & RÉSEAUX</span></span>
+        </div>
+
+        <!-- Badge dédicace Mr THOUVEREZ avec effet festif au clic -->
+        <button 
+            id="thouverezBadge"
+            onclick="launchThouverezCelebration(event)"
+            title="Clique pour lancer une pluie d'étoiles !"
+            class="group relative inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500/15 via-violet-500/15 to-cyan-500/15 border border-amber-400/40 hover:border-amber-300 text-amber-200 hover:text-white font-mono text-xs sm:text-sm font-bold tracking-wide shadow-lg shadow-amber-500/10 hover:shadow-amber-400/25 transition-all duration-300 cursor-pointer active:scale-95"
+        >
+            <i class="fa-solid fa-crown text-amber-400 group-hover:scale-125 group-hover:-rotate-12 transition-transform"></i>
+            <span>Mr THOUVEREZ EST LE MEILLEUR PROF ⭐</span>
+        </button>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+        <!-- ========================================================= -->
+        <!-- SECTION 1 : EN-TÊTE / HERO                                -->
+        <!-- ========================================================= -->
+        <section class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+            <!-- Reflet subtil en coin -->
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-gradient-to-br from-cyan-400/15 to-violet-600/20 rounded-full blur-3xl pointer-events-none no-print"></div>
+
+            <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-11">
+
+                <!-- Colonne Gauche : Photo de profil (photo-Elyasse.jpg) avec halo lumineux -->
+                <div class="flex flex-col items-center shrink-0">
+                    <div class="group relative w-44 h-44 sm:w-52 sm:h-52 rounded-full p-1.5 animate-float-gentle">
+                        <!-- Halo néon rotatif -->
+                        <div class="absolute inset-0 rounded-full neon-ring-spin opacity-75 blur-sm no-print"></div>
+                        <div class="absolute inset-0 rounded-full neon-ring-spin no-print"></div>
+
+                        <!-- Info-bulle sympa au survol -->
+                        <div class="no-print opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 transition-all duration-300 absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full bg-slate-950/95 border border-cyan-400/50 text-[11px] font-mono text-cyan-300 shadow-lg z-20 pointer-events-none">
+                            Futur expert Réseau & Cyber 🚀
+                        </div>
+
+                        <!-- Conteneur Photo -->
+                        <div class="photo-shadow relative w-full h-full rounded-full overflow-hidden bg-slate-950 border-4 border-[#050814] z-10">
+                            <img 
+                                id="elyassePhoto"
+                                src="photo-Elyasse.jpg" 
+                                alt="OUCHIKH Elyasse"
+                                onerror="handlePhotoFallback(this)"
+                                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                            >
+
+                            <!-- Fallback Avatar EO stylisé si le fichier local n'est pas chargé -->
+                            <div id="photoFallbackAvatar" class="hidden w-full h-full bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex flex-col items-center justify-center select-none relative">
+                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(34,211,238,0.25),transparent_65%)]"></div>
+                                <span class="font-display font-extrabold text-5xl sm:text-6xl tracking-tighter neon-gradient-text relative z-10">EO</span>
+                                <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-300/80 mt-1 relative z-10">SIO • RÉSEAU</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bouton discret pour importer/tester la photo si isolé -->
+                    <input type="file" id="photoFileInput" accept="image/*" class="hidden" onchange="previewCustomPhoto(event)">
+                    <button 
+                        onclick="document.getElementById('photoFileInput').click()" 
+                        class="no-print mt-3 inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-400 hover:text-cyan-300 bg-slate-900/75 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-500/40 px-3 py-1.5 rounded-full transition-all cursor-pointer"
+                        title="Charger une photo depuis ton appareil si photo-Elyasse.jpg n'est pas à côté du fichier"
+                    >
+                        <i class="fa-solid fa-camera text-cyan-400"></i>
+                        <span>photo-Elyasse.jpg</span>
+                    </button>
+                </div>
+
+                <!-- Colonne Droite : Identité, Objectif Stage, Présentation & Boutons d'Action -->
+                <div class="flex-1 text-center lg:text-left space-y-4">
+                    
+                    <!-- Sous-titre badge -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide bg-cyan-500/15 text-cyan-300 border border-cyan-400/35 shadow-[0_0_24px_rgba(34,211,238,0.2)]">
+                            <i class="fa-solid fa-rocket text-violet-400"></i>
+                            Le BGGGGG intersidéral de la SIO
+                        </span>
+                    </div>
+
+                    <!-- Titre Principal -->
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
+                        <span class="neon-gradient-text">OUCHIKH Elyasse</span>
+                    </h1>
+
+                    <!-- Encart Recherche de Stage -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500/15 via-violet-500/15 to-fuchsia-500/15 border border-cyan-400/35 text-cyan-100">
+                        <span class="w-7 h-7 rounded-lg bg-cyan-400/20 text-cyan-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-network-wired text-sm"></i>
+                        </span>
+                        <span class="text-xs sm:text-sm font-semibold">
+                            Recherche d'un stage en réseau informatique — <span class="font-mono text-cyan-300 font-bold">du 24 mai 2027 au 02 juillet 2027</span>
+                        </span>
+                    </div>
+
+                    <!-- Présentation Profil -->
+                    <p class="text-slate-300 text-sm sm:text-base max-w-3xl mx-auto lg:mx-0 leading-relaxed">
+                        Étudiant en première année de <strong class="text-white font-semibold">BTS SIO</strong> en reconversion vers les systèmes et réseaux informatiques, je m'appuie sur mon expérience professionnelle et ma formation actuelle pour développer mes compétences en <span class="text-cyan-300 font-medium">réseaux</span> et <span class="text-violet-300 font-medium">cybersécurité</span>.
+                    </p>
+
+                    <!-- Boutons d'Action Principaux -->
+                    <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 no-print">
+                        <!-- Télécharger le CV en PDF -->
+                        <a 
+                            href="cv-Elyasse.pdf" 
+                            download="cv-Elyasse.pdf"
+                            onclick="showToast('Téléchargement de cv-Elyasse.pdf lancé !', 'fa-file-arrow-down', 'text-emerald-400')"
+                            class="btn-primary-cyber inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl font-bold text-white text-sm tracking-wide cursor-pointer"
+                        >
+                            <i class="fa-solid fa-file-pdf text-base"></i>
+                            <span>Télécharger le CV en PDF</span>
+                        </a>
+
+                        <!-- Imprimer / Exporter en PDF -->
+                        <button 
+                            onclick="window.print()"
+                            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl font-semibold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-violet-400/50 transition-all duration-300 text-sm cursor-pointer"
+                        >
+                            <i class="fa-solid fa-print text-violet-400"></i>
+                            <span>Imprimer / Exporter en PDF</span>
+                        </button>
+
+                        <!-- Contact Rapide : Copier Email -->
+                        <button 
+                            onclick="copyToClipboard('elyasseouchikh@gmail.com', 'Email copié : elyasseouchikh@gmail.com')"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-mono text-xs text-cyan-300 bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-500/30 hover:border-cyan-400 transition-all cursor-pointer"
+                            title="Copier l'adresse email"
+                        >
+                            <i class="fa-regular fa-envelope"></i>
+                            <span>Copier Email</span>
+                        </button>
+
+                        <!-- Contact Rapide : Copier Téléphone -->
+                        <button 
+                            onclick="copyToClipboard('07 67 61 35 75', 'Téléphone copié : 07 67 61 35 75')"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl font-mono text-xs text-emerald-300 bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-500/30 hover:border-emerald-400 transition-all cursor-pointer"
+                            title="Copier le numéro de téléphone"
+                        >
+                            <i class="fa-solid fa-phone"></i>
+                            <span>07 67 61 35 75</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BARRE D'ONGLETS : CV INTERACTIF WEB vs DOCUMENT PDF       -->
+        <!-- ========================================================= -->
+        <div class="flex flex-wrap items-center justify-between gap-4 no-print">
+            <div class="inline-flex p-1.5 rounded-2xl bg-slate-900/90 border border-slate-80
